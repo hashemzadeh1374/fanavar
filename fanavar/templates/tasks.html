@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>وظایف</h2>
+
+{% if user %}
+	<form method="post" action="{{ url_for('add_task') }}" style="margin-bottom: 20px;">
+		<label for="title">وظیفه جدید:</label>
+		<input type="text" id="title" name="title" placeholder="عنوان وظیفه را وارد کنید..." required />
+		<button type="submit">اضافه کردن</button>
+	</form>
+
+	{% if tasks %}
+		<ul style="list-style: none; padding: 0;">
+			{% for task in tasks %}
+			<li style="padding: 10px; margin: 5px 0; border: 1px solid #ddd; border-radius: 5px; display: flex; justify-content: space-between; align-items: center;">
+				<span style="text-decoration: {% if task.completed %}line-through{% endif %}; color: {% if task.completed %}#666{% endif %};">
+					{{ task.title }}
+				</span>
+				<a href="{{ url_for('toggle_task', task_id=task.id) }}" style="text-decoration: none; padding: 5px 10px; border-radius: 3px; background: {% if task.completed %}#dc3545{% else %}#28a745{% endif %}; color: white;">
+					{% if task.completed %}انجام نشده{% else %}انجام شد{% endif %}
+				</a>
+			</li>
+			{% endfor %}
+		</ul>
+	{% else %}
+		<p>هیچ وظیفه‌ای وجود ندارد.</p>
+	{% endif %}
+{% else %}
+	<p>لطفاً ابتدا ثبت نام کنید.</p>
+	<a href="{{ url_for('register') }}">ثبت نام</a>
+{% endif %}
+{% endblock %}

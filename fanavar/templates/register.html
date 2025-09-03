@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>ثبت نام</h2>
+<form method="post" action="{{ url_for('register') }}">
+	<label for="email">ایمیل</label>
+	<input type="email" id="email" name="email" required />
+
+	<label for="username">نام کاربری</label>
+	<input type="text" id="username" name="username" required />
+
+	<label for="password">رمز عبور</label>
+	<input type="password" id="password" name="password" required />
+
+	<button type="submit">ثبت</button>
+</form>
+{% endblock %}
